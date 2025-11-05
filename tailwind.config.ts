@@ -86,6 +86,9 @@ export default {
         sans: ["var(--font-sans)"],
         serif: ["var(--font-serif)"],
         mono: ["var(--font-mono)"],
+        'shop': ['Inter', 'system-ui', 'sans-serif'],
+        'dashboard': ['Roboto', 'system-ui', 'sans-serif'],
+        'dashboard-mono': ['Roboto Mono', 'monospace'],
       },
       keyframes: {
         "accordion-down": {

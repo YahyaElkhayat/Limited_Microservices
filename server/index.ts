@@ -1,8 +1,19 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { startUserService } from "./services/user-service";
+import { startOrderService } from "./services/order-service";
+import { startInventoryService } from "./services/inventory-service";
+import { startPaymentService } from "./services/payment-service";
 
 const app = express();
+
+// Start all microservices
+console.log("\n🚀 Starting microservices...\n");
+startUserService(3001);
+startOrderService(3002);
+startInventoryService(3003);
+startPaymentService(3004);
 
 declare module 'http' {
   interface IncomingMessage {
@@ -76,6 +87,7 @@ app.use((req, res, next) => {
     host: "0.0.0.0",
     reusePort: true,
   }, () => {
-    log(`serving on port ${port}`);
+    console.log(`\n🌐 API Gateway serving on port ${port}`);
+    console.log(`\n✅ All services running!\n`);
   });
 })();
