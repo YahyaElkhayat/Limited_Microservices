@@ -4,7 +4,7 @@ import { ShoppingCart, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { Product, CartItem } from "@shared/schema";
-const heroBanner = "/generated_images/Hero_banner_with_premium_headphones_844c2d03.png";
+const heroBanner = "/generated_images/headphones.png";
 import { ProductCard } from "@/components/shop/product-card";
 import { CartPanel } from "@/components/shop/cart-panel";
 import { CheckoutModal } from "@/components/shop/checkout-modal";
@@ -16,9 +16,59 @@ export default function Shop() {
   const [authOpen, setAuthOpen] = useState(false);
   const [cart, setCart] = useState<CartItem[]>([]);
 
-  const { data: products, isLoading } = useQuery<Product[]>({
-    queryKey: ["/api/products"],
-  });
+  const products: Product[] = [
+  {
+    id: "1",
+    name: "Lhoota Headphones",
+    description: "Premium limited-edition headphones crafted for crystal sound.",
+    price: "199.99",
+    stock: 5,
+    imageUrl: "/generated_images/headphones.png",
+    edition: "Exclusive",
+    category: "Audio",
+  },
+  {
+    id: "2",
+    name: "Lhoota Sneakers",
+    description: "Rare designer sneakers with Moroccan craftsmanship.",
+    price: "299.99",
+    stock: 3,
+    imageUrl: "/generated_images/sneakers.png",
+    edition: "Limited",
+    category: "Fashion",
+  },
+  {
+    id: "5",
+    name: "Lhoota Sunglasses",
+    description: "Premium limited-edition Sunglasses crafted for crystal sound.",
+    price: "39.99",
+    stock: 5,
+    imageUrl: "/generated_images/sunglasses.png",
+    edition: "Exclusive",
+    category: "Audio",
+  },
+  {
+    id: "3",
+    name: "Lhoota Keyboard",
+    description: "Premium limited-edition keyboard.",
+    price: "99.99",
+    stock: 10,
+    imageUrl: "/generated_images/keayboard.png",
+    edition: "Exclusive",
+    category: "Audio",
+  },
+  {
+    id: "4",
+    name: "Lhoota Smartwatch",
+    description: "Premium limited-edition SmartWatch crafted for crystal sound.",
+    price: "119.99",
+    stock: 15,
+    imageUrl: "/generated_images/smartwatch.png",
+    edition: "Exclusive",
+    category: "Audio",
+  },
+];
+const isLoading = false;
 
   const addToCart = (product: Product) => {
     setCart((prev) => {
