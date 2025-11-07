@@ -4,7 +4,7 @@ import { ShoppingCart, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { Product, CartItem } from "@shared/schema";
-import heroImage from "@assets/generated_images/Hero_banner_with_premium_headphones_844c2d03.png";
+const heroBanner = "/generated_images/Hero_banner_with_premium_headphones_844c2d03.png";
 import { ProductCard } from "@/components/shop/product-card";
 import { CartPanel } from "@/components/shop/cart-panel";
 import { CheckoutModal } from "@/components/shop/checkout-modal";
@@ -111,7 +111,7 @@ export default function Shop() {
       <section className="relative h-[60vh] overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src={heroImage}
+            src={heroBanner}
             alt="Limited Edition Drop"
             className="w-full h-full object-cover"
           />
